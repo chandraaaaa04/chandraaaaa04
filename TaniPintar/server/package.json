@@ -1,17 +1,25 @@
 {
-  "name": "server",
+  "name": "tanipintar-server",
   "version": "1.0.0",
-  "description": "",
+  "description": "TaniPintar Backend API Server",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:setup": "psql -U postgres -f database.sql",
+    "db:reset": "psql -U postgres -c 'DROP DATABASE IF EXISTS tanipintar;' && psql -U postgres -c 'CREATE DATABASE tanipintar;' && npm run db:setup"
   },
-  "keywords": [],
+  "keywords": ["agriculture", "farming", "api", "nodejs"],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "dotenv": "^16.4.5",
     "express": "^5.1.0",
     "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
   }
 }

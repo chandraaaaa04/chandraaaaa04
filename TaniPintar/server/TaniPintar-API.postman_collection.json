@@ -1,0 +1,407 @@
+{
+  "info": {
+    "name": "TaniPintar API",
+    "description": "Collection untuk testing TaniPintar REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Pest Alerts",
+      "item": [
+        {
+          "name": "Get All Pest Alerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pest-alerts",
+              "host": ["{{base_url}}"],
+              "path": ["pest-alerts"]
+            }
+          }
+        },
+        {
+          "name": "Get Pest Alert by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pest-alerts/1",
+              "host": ["{{base_url}}"],
+              "path": ["pest-alerts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Pest Alerts by Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pest-alerts?status=active",
+              "host": ["{{base_url}}"],
+              "path": ["pest-alerts"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "active"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Pest Alerts by Location",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pest-alerts?location=Wara",
+              "host": ["{{base_url}}"],
+              "path": ["pest-alerts"],
+              "query": [
+                {
+                  "key": "location",
+                  "value": "Wara"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Pest Alert",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pest_name\": \"Hama Baru\",\n  \"location\": \"Palopo\",\n  \"description\": \"Deskripsi hama baru yang ditemukan\",\n  \"severity\": \"high\",\n  \"reported_by\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pest-alerts",
+              "host": ["{{base_url}}"],
+              "path": ["pest-alerts"]
+            }
+          }
+        },
+        {
+          "name": "Update Pest Alert",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"resolved\",\n  \"description\": \"Hama sudah ditangani\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/pest-alerts/1",
+              "host": ["{{base_url}}"],
+              "path": ["pest-alerts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Pest Alert",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pest-alerts/1",
+              "host": ["{{base_url}}"],
+              "path": ["pest-alerts", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Pest Alerts Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/pest-alerts/stats/summary",
+              "host": ["{{base_url}}"],
+              "path": ["pest-alerts", "stats", "summary"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Weather",
+      "item": [
+        {
+          "name": "Get All Weather Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/weather",
+              "host": ["{{base_url}}"],
+              "path": ["weather"]
+            }
+          }
+        },
+        {
+          "name": "Get Latest Weather by Location",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/weather/latest/Palopo",
+              "host": ["{{base_url}}"],
+              "path": ["weather", "latest", "Palopo"]
+            }
+          }
+        },
+        {
+          "name": "Save Weather Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"location\": \"Palopo\",\n  \"temperature\": 29.5,\n  \"humidity\": 75,\n  \"weather_condition\": \"Partly Cloudy\",\n  \"wind_speed\": 12.5,\n  \"rainfall\": 0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/weather",
+              "host": ["{{base_url}}"],
+              "path": ["weather"]
+            }
+          }
+        },
+        {
+          "name": "Get Weather Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/weather/stats/Palopo?days=7",
+              "host": ["{{base_url}}"],
+              "path": ["weather", "stats", "Palopo"],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "7"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fertilizer",
+      "item": [
+        {
+          "name": "Get All Calculations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fertilizer",
+              "host": ["{{base_url}}"],
+              "path": ["fertilizer"]
+            }
+          }
+        },
+        {
+          "name": "Get Calculation by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fertilizer/1",
+              "host": ["{{base_url}}"],
+              "path": ["fertilizer", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Calculation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"land_area\": 1000,\n  \"crop_type\": \"Padi\",\n  \"nitrogen_amount\": 120,\n  \"phosphorus_amount\": 60,\n  \"potassium_amount\": 40,\n  \"total_cost\": 1500000,\n  \"notes\": \"Perhitungan untuk musim tanam\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/fertilizer",
+              "host": ["{{base_url}}"],
+              "path": ["fertilizer"]
+            }
+          }
+        },
+        {
+          "name": "Update Calculation",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_cost\": 1600000,\n  \"notes\": \"Update biaya pupuk\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/fertilizer/1",
+              "host": ["{{base_url}}"],
+              "path": ["fertilizer", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Calculation",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fertilizer/1",
+              "host": ["{{base_url}}"],
+              "path": ["fertilizer", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/fertilizer/stats/summary",
+              "host": ["{{base_url}}"],
+              "path": ["fertilizer", "stats", "summary"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": ["{{base_url}}"],
+              "path": ["users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"User Baru\",\n  \"email\": \"userbaru@example.com\",\n  \"phone\": \"081234567890\",\n  \"location\": \"Palopo\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"081234567899\",\n  \"location\": \"Makassar\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": ["{{base_url}}"],
+              "path": ["users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": ["{{base_url}}"],
+              "path": ["users", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
